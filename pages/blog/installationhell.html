@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sylver Systems : Blog</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="icon" type="image/x-icon" href="../../images/tinyyoumu.png">
+  </head>
+  <body>
+    <div class="topbar">
+      <a href="../../index.html" class="sitename"><h1>Sylver Systems</h1></a>
+      <p class="randomtext">girls are now preparing...</p>
+    </div>
+    <hr>
+      <div class="site-content">
+      <div class="sidebar">
+        <a href="../../index.html" class="menubutton">Home</a>
+        <a href="../about.html" class="menubutton">About</a>
+        <a href="blog.html" class="menubutton">Blog</a>
+        <a href="../gallery.html" class="menubutton">Gallery</a>
+        <a href="../contacts.html" class="menubutton">Contacts</a>
+      </div>
+    <div class="maintext">
+        <h2>ThinkPad 560: Installation HELL</h2>
+        <hr>
+        <p>
+It's been awhile, hasn't it? I'll get back to writing more blogs, but college has been rough. <br>
+I've been getting into vintage hardware recently, I've been buying vintage laptops and apple devices, and I quite enjoy messing around with them. A few weeks ago, I picked up a IBM ThinkPad 560, for the low price of $26! ($20 + $6 shipping)<br>
+The IBM ThinkPad 560 is ultraportable laptop, from 1996. It's not really too notable, but it was an early ultraportable attempt. No internal cd-rom, just a external floppy drive and a hard drive. Only ports are a mouse, vga, serial, parallel, audio, and two 16 bit PCMCIA expansion slots, and that's really it. <br> <br>
+The seller listed only a few issues, notably a bad screen which had two red blotches, and a missing latch, battery and hard drive, but otherwise in working condition and in good cosmetic shape! I'd say that's good for $26. <br>
+When it arrived, I tried booting it and came to the errors 161, 163. These errors indicate a dead CMOS battery, and it would NOT boot to bios without a new one for whatever strange reason. I was able to get it into the bios a few times, not sure how I did but it still wouldn't boot to the drive. So I would have to get a new one. Nothing really uses a CR1220 which this laptop uses, so I also had to order one of those<br>
+Speaking of the drive, I (having never handled an IDE drive before) originally thought the drive connector was some proprietary variant of the 44 pin IDE connector, because it wasn't wide enough to reach the 4 jumper pins and wasted a hours trying to research what it was!<br>
+On the drive itself, I didn't have any CF cards nor a CF to IDE adapter, since I really didn't want to spend any money on those. I instead bought a 80GB IDE drive for $10, except it ships from China and takes forever to be delivered. Infact it still hasn't arrived since I got it.<br>
+Okay I don't really have a drive, so I just decided to steal the hard drive out of my IBM ThinkPad 600X that I bought at around the same time. More on that on a different post. <br>
+The drive I stole is a 12GB IBM Travelstar, and it's really old! It's on its last legs, its not gonna survive! But I don't really care since it's not like I'm gonna be storing anything important on it.<br><br>
+Okay so now I have a drive, now what? Well I have to install a OS of course! ...except there's literally no CD drive. It does not boot from CD, there's no USB port, and the external floppy drive is rare and hard to find.<br>
+I'm pretty sure it supports PCMCIA booting, it listed it as an option in the bios and I've seen forum posts talking about booting off of PCMCIA. Something about CF cards up to 2G booting, 4G and above not bootable but still readable by oses.<br>
+Either way, I don't have those so I can't test that. All I got is the hard drive. <br>
+So the first issue: The BIOS only supports drives up to ~8GB. I don't know the specific number, but thats what I see. And its right, as far as I'm aware. The first thing I had to do was limit the bios the hard drive shows up as to the bios<br>
+ThinkWiki says to either plug the hard drive into a laptop that supports high capacity drives and limit it from there, or to boot from floppy and limit it that way. My attempt was to try and limit the drive on my Gentoo Linux PC using hdparm. Well as it turns out I can't do that! I'm using a USB to IDE cable, and it does not let you run that command over usb.
+Apparently the only way I could do it was by mounting it internally... No modern pc has one. My ThinkPad 600X is in a weird condition where I can only boot from hdd, and its a long story, and my attempt to bypass it by resizing the partition to 8GB ended up with "Disk Read I/O Error". I thought that meant I'd have to spend more money on a CF + Adapter. Okay my final attempt was deleting the partition and making a new one with fdisk, as 2GB and FAT16. Which worked, I was able to get the computer to read it. I suppose the wiki is wrong then, since you don't need to limit the reported size. Though I'm not sure what actually made it readable, since it was a resized partition that already contained a horrific Windows 95 install, or the fact it was fat32 or something else. Either way its recognized.<br>
+Okay onto actually installing the os, now that I've got it to run. Well installing windows with nothing but a hard drive is simple, simply get a minimal DOS install from a boot disk, and just copy the WIN95 folder from the CD. Turned out to be more complicated, since the boot sector was not set up. So I need to install some form of DOS and set up the boot sector. Setting up the bootsector using MS-SYS on linux failed, it never booted. So time for MS-DOS from the 95 Boot floppy. I've had success using rufus to install DOS, but the problem is, rufus partitions the ENTIRE drive for dos. There is zero way to make it only use the 2GB partition, so my only other option was to use QEMU.<br>
+In QEMU, using a windows 95 boot floppy image, I ran 'FORMAT C: /s' and that gave me the error "Divide Overflow". I have no idea why. I couldn't do 'SYS C:' either. FreeDOS? Apparently so. FreeDOS was able to format the drive and copy over the system without an issue, and made it bootable on the 560. So FreeDOS on the 560 it is!<br>
+Now its time to actually install Windows 95. OSR 2 specifically. the initial setup and copying files went without a hitch. After it rebooted... Oh! My laptop won't boot anymore. It can't detect a bootable drive! Which is strange. You'd think the Windows 95 installer would make a functional boot sector, but for some reason it breaks. My guess is because I'm running FreeDOS ofcourse, but it should still atleast boot into DOS 7! I had to wipe the drive and reinstall FreeDOS + start the 95 setup again. This time with a flag that does not overwrite the boot sector, which was /ir . It boots! to FreeDOS. But now it says Windows 95. Time for the second part of the install?<br>
+I CD'd into the Windows folder, and ran win which immediately shut off the computer after complaining 'himem' was missing, because I'm running it from the FreeDOS kernel. The solution to this, was to install GRUB4DOS, and make it load the MS-DOS 7 kernel instead, which finally booted me into Windows 95! Yay! I'm finally in!<br>
+After that, setup ran perfectly fine and most of my drivers installed. Except the video card driver, and I'm currently too lazy to unscrew everything and remove the drive so there's still no correct driver for the Trident Cyber9382 gpu inside it.<br>
+It's a pretty rough install, but I did manage to get it working after all.<br>
+<div class="blogimage">
+    <image src="../../images/blog/Yuyuko.jpg" height="300px"></image>
+    <p>Windows 95, in all its glory!</p>
+</div>
+Well here we are! I've run out of doll names, so I'm gonna name my laptops after Touhou characters now. This one is Yuyuko. Because its old, and Yuyuko is also old.
+You can see the screen issue, it's noticable but it's really not that bad.<br>
+Here are the specs:<br>
+Name: Yuyuko<br>
+CPU: Intel Mobile Pentium 100MHZ<br>
+GPU: Trident Cyber9382 1MB<br>
+RAM: 72MB (8MB internal + 64MB Module)<br>
+/dev/sda: IBM Travelstar 12GB IDE 4200RPM<br>
+Display: 12.1" 800x600 TFT<br><br>
+The next thing I'd like to do with this laptop is connect it to the internet, with protoweb. There's no internet stuff in this, so my only option is a 10/100 PCMCIA card. I wanted to try a 802.11B wireless card, but nothing I own lets me broadcast a wep/passwordless network.<br>
+I'll probably keep it on the same hard drive. Sure a CF card adapted to the drive interface could be nice, but I don't feel like going through the trouble. No need to spend money when you've got something that works. I don't think a CF card would've changed anything on this install anyways, unless you got a really tiny one that's 2GB or less, so rufus does it correctly. Besides, the hard drive is quite more era appropriate!<br>
+I also need to get a ton of software on here, so I'll be needing a CF + PCMCIA card for that aswell. I also plan on getting a floppy drive to work. the one I bought (A FDD-101) does not have the right connector, but there are 17mm to 21mm cables by IBM, so I was thinking I'd try that. They're quite rare and expensive though... I've already spent quite alot on this laptop!
+        </p>
+    </div>
+    </div>
+  </body>
+</html>

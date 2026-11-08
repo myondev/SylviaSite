@@ -58,6 +58,7 @@ body {
     height: fit-content;
     background-color: #3b233f;
     border: solid 1.5px #170919;
+    line-height: 1.2;
 }
 .rightbar {
     display:grid;
