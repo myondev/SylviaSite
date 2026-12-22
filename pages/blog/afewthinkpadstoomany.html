@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sylver Systems : Blog</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="icon" type="image/x-icon" href="../../images/tinyyoumu.png">
+  </head>
+  <body>
+    <div class="topbar">
+      <a href="../../index.html" class="sitename"><h1>Sylver Systems</h1></a>
+      <p class="randomtext">girls are now preparing...</p>
+    </div>
+    <hr>
+      <div class="site-content">
+      <div class="sidebar">
+        <a href="../../index.html" class="menubutton">Home</a>
+        <a href="../about.html" class="menubutton">About</a>
+        <a href="blog.html" class="menubutton">Blog</a>
+        <a href="../gallery.html" class="menubutton">Gallery</a>
+        <a href="../contacts.html" class="menubutton">Contacts</a>
+      </div>
+    <div class="maintext">
+        <h2>A Few ThinkPads Too Many</h2>
+        <hr>
+        <p>
+I bought more laptops. Ofcourse they're ThinkPads.
+Most of them were 90s thinkpads, being a Thinkpad 560, 600X, and 385XD, and I paid way too much for them.<br>
+<h3>560</h3>
+I already made a post about installing Windows 95 on the 560, but I also ended up installing NT 4.0, and Gentoo. You can read about it <a href="installationhell.html">here</a>.<br>
+The Gentoo installation wasn't too rough, all I really had to do was plug the drive into my main computer, using a USB to IDE cable, then copy a stage3 tarball before chrooting into it and compiling everything, and also configuring the kernel.<br>
+The difficult part was actually booting it. The laptop boots into it just fine, but requires that I give it input frequently or else the system thinks its time to sleep and literally stops all CPU activity.<br>
+ Disabling the APM module didn't fix it either. Not only that, but every single command took seconds. Maybe a CF card would've helped, but I didn't have one.<br>
+The trident drivers for Xorg were also deprecated from the Gentoo repo. I have no clue how to patch them either, so unfortunately I was forced to use Vesa, meaning the poor Pentium was forced to render everything, making it even slower.<br>
+<h3>600X</h3>
+This one isn't doing that well<br>
+Unlike the rest of the 90s thinkpads, this one, from 1999, actually has a working battery. The others don't, and theres no way in hell that I will ever find a replacement outside of finding a service who will recell them for me. <br>
+But it has a few issues <br>
+First off, the screen has vinegar syndrome. I'd have to remove the two digitizer layers to fix this and replace them with new ones at a correct angle, but I haven't gotten to doing that.<br>
+When I got it, it was complaining that the cmos battery was dead and that the date wasn't set. that ofcourse means I need to give it a new cmos battery, which is easily done.<br>
+It was also complaining that the trackpoint was faulty, with error 8611. It refuses to boot with that error, and you can't even get into the bios to fix it.<br>
+You can boot if you press ESC after it shows the code, then pressing F1 after it tries to boot and points at a prohibitory symbol which goes to the hard drive.<br>
+I fixed the error by disabling the trackpoint in the config utility from a Windows 98 SE install<br>
+But theres no trackpoint, and a row of keys is also just nonfunctional. Must be a bad connection right?<br>
+After I opened it up (which required I drilled out 2 stripped screws), I disconnected the keyboard, cleaned the connectors with isopropyl alcohol, and put it back in, to find that reseating and cleaning didn't help. I still got the same 8611 error. <br>
+I tried booting it without the keyboard connected, and I still got the same 8611 error. Which leads me to believe it potentially could be a problem with the motherboard, or the sub board the keyboard connects to.<br>
+It's not really supposed to show that error without the keyboard, as far as I know. <br>
+According to the ThinkPad 760 manual, which uses a similar bios, 861* errors designate a pointing device error when the trackpoint is enabled <br>
+8611 in particular, means a system bus error, and "l/F between 8042 and IPDC", whatever that's supposed to mean.<br>
+So I'm not sure if replacing the keyboard would fix anything it. I'd also just have to buy another 600 series ThinkPad since nobody sells these keyboards on their own, they're way too old for that. <br>
+I've already scoured ebay and forums for parts, nobody sells them. Atleast alot of the parts are interchangable between the submodels, so all I'd need is another 600 series ThinkPad.<br>
+Either way, if its a board issue I'd have to learn some wild skills to fix that.<br>
+<div class="blogimage">
+    <image src="../../images/blog/PatchouliME.jpg" height="300px"></image>
+    <p>ME installation. For what it is, it's fine for this laptop.</p>
+</div>
+<div class="blogimage">
+    <image src="../../images/blog/PatchouliClasswork.jpg" height="300px"></image>
+    <p>I brought it to class one day aswell.</p>
+</div>
+<h3>385XD</h3>
+This was the last 90s ThinkPad I bought.<br>
+This is a 7.1lbs (3.2kg) and 2.4 inches (62mm) thick laptop from 1998. Its that thick just to fit in a floppy drive alongside a CD-ROM. <br>
+This one's actually the best of the three 90s thinkpads I own.<br> The 560 is fragile, has no cardbus and only 16 bit pcmcia, predates USB, only has a floppy drive connector for an external floppy drive I don't own, and taking out the hard drive on that is a pain.<br>
+The 600X I just talked about, and this one has no issues outside of coil whine whenever it tries to charge the dead battery. That's it! <br>
+It booted Windows 98 SE with zero fuss, I got Gentoo on it without any issues doing the same technique with the 560, and even connected to the web with on Gentoo with FVWM3 open, off of a 802.11B Cardbus adapter.<br>
+It does require I strip TLS from it using my main desktop since its Pentium MMX can't handle it, but that's really all it needed from me.<br>
+I was meaning to put NT 4.0 and OS/2 Warp on it aswell, but they keep running into weird problems even if I put in a tiny 4GB CF card instead of its 80GB HDD.<br>
+<div class="blogimage">
+    <image src="../../images/blog/Youmu98.jpg" height="300px"></image>
+    <p>With 98 SE.</p>
+</div>
+<div class="blogimage">
+    <image src="../../images/blog/YoumuGentoo.jpg" height="300px"></image>
+    <p>Gentoo with FVWM3.</p>
+</div>
+<h3>X1 Yoga</h3>
+Now, 5 days ago as of the day I'm writing this, I bought a Thinkpad X1 Yoga (1st Gen).<br>
+It was currently for $51, and nobody was bidding on it. So I chose to buy it.<br>
+The specs of it were:<br>
+<ul>
+<li>CPU: Intel Core i5-6200U</li>
+<li>RAM: LPDDR3, 8GB (Soldered)</li>
+<li>GPU: Intel HD Graphics 520 (Integrated)</li>
+<li>/dev/sda: N/A</li>
+<li>OS: N/A</li>
+<li>Display: 14' Onboard 1920x1080 IPS</li>
+</ul>
+So, its the base model, and with no SSD. Still pretty nice for the price I'd say.<br>
+
+<h4>Purpose</h4>
+My goal with this laptop was to replace my modern Thinkpad E16 (Gen 3). Now, why buy such an old laptop with little nostalgia value, and why would I replace a newer and far faster laptop with it?<br>
+Well, as it turns out, carrying my E16 everywhere isn't great. It's a moderately large laptop, and is a bit heavy because of that.<br>
+Is it worth carrying it around to my classes? Realistically, not really.<br>
+All I was doing in class was browsing the web and typing up documents. I don't need 8 cores and 16 threads to do that. <br>
+I'm not fully replacing my E16 either ofcourse. Instead, I'll use it for when I'm away from home long term, or when I REALLY need power on the go.<br>
+This X1 Yoga is just for standard daily stuff.
+The battery is dying though, its at 31% health and definitely needs to be replaced, but that's pretty common on laptops of this age. Once I get the funds I'll definitely replace it.<br>
+This also happens to be the same model my friend owns, which is pretty cool.
+
+<h4>Setup and OS Installation</h4>
+I took out the second NVMe drive from my modern Thinkpad E16G3, which originally contained a Windows 11 install.<br>
+By the way, I have no idea what it is but Windows 11 is just awful to use on that laptop due to how slow it was.<br>
+Think of a Core 2 Duo attempting to run a Windows 10 install on a HDD, is what I mean by slow. Its a fast laptop with a standard install of it, so I don't know went wrong. <br>
+Either way, this laptop needed the drive because I don't really need to be using Windows 11 on the E16 right now.<br>
+The first OS I installed was Windows 8.1. You're probably asking "WHY?!"... I just felt a bit of nostalgia for it lol. <br>
+<div class="blogimage">
+    <image src="../../images/blog/AyaWindows8Install.jpg" height="300px"></image>
+    <p>Installing 8.1...</p>
+</div>
+It was the OS that was on my first laptop, so I felt like putting it on it for some fun.<br>
+The next OS was Tiny11 26H2, incase my college needed it for their testing apps. I don't really care to use it otherwise, but it ran quite alot smoother than Windows 11 on the E16.<br>
+Finally, it was time for me to install Gentoo, which I had to install last just to avoid any random issues. This ofcourse would take a long time.<br>
+I usually compile Gentoo on the devices itself, unless the device had a CPU slower than a Core Duo. Well, I got lazy during the compile, and finally just used distcc like most normal people would (me, being not normal).<br>
+I fell asleep while it was compiling KDE Plasma, Firefox, and my usual set of apps. When I woke up, I was greeted with the emerge completed.<br>
+At long last I'm booted to a simple desktop<br>
+<div class="blogimage">
+    <image src="../../images/blog/AyaGentoo.jpg" height="300px"></image>
+    <p>The default KDE Plasma desktop.</p>
+</div>
+I still need to customize the look of it, and I'm unsure if I want to try gnome on this.<br>
+
+<h4>Undervolting</h4>
+Well, instead of customizing it to a cool theme, the first thing I decided to do was undervolt the CPU.<br>
+I installed intel-undervolt which worked right away, and began testing values I began with an undervolt of -80mV on the CPU and cache, and -50mV on the GPU <br>
+This seemed to be stable, but all I was testing it with was stress -c 4 <br>
+Next I went down to -100mV on the CPU and Cache. It immediately crashed, so 100mV is offlimits. <br>
+I went back up a little, to -95mV but it crashed right after I stopped the stress test. This time the screen turned a bright red. <br>
+A little further up then, at -90mV it had the same effect of crashing after I stopped the stress test, with a red screen. <br>
+I pushed up the GPU undervolt to -30mV, and now it stayed stable after the benchmark. Just to be safe though, I pushed up the CPU undervolt to -80mV. <br>
+I'm not really certain how much this undervolt helps, as I didn't test it before the undervolt and my poor attempt at measuring it only yielded maybe a 1-2w power draw reduction, like 13-14w to 11-12w and a 5 C temperature reduction<br>
+
+<h4>Drawing</h4>
+Well, this laptop came with a pen and has a bunch of Wacom hardware, and ofcourse could turn into a tablet. So for fun I'd try drawing with it and see how usable it was for drawing.<br>
+I installed Krita and drew a Youmu.
+<div class="blogimage">
+    <image src="../../images/blog/AyaDrawing.jpg" height="300px"></image>
+    <image src="../../images/blog/TheDrawing.png" height="300px"></image>
+    <p>Myon!</p>
+</div>
+It didn't require much setup. I enabled the wacom use flag (alongside the virtual keyboard flag), and re-emerged KDE Plasma. As for the drawing experience, the big 14" screen was nice to have. My usual tablets are a 11" iPad Air (M2), and a 12" XP Pen Artist 12, which are a bit smaller. <br>
+I was surprised by Krita's multitouch support, and my usual gestures for Procreate on my iPad worked right away. Pen pressure worked right away.<br>
+However, the touch screen was problematic. The way it registered my input is really iffy. Sometimes it doesn't register that I even tap the screen at all, or it could only register a few taps and not all. This also seems to happen on Windows.<br>
+For example, I double tap with 3 fingers at once to redo a change, but the undo gesture is double tapping with two fingers. It registers my tap as a undo gesture rather than redo. I'm not sure if theres anything to do about it, so I was forced to just redo using the UI. There was also another issue regarding the touchscreen.<br>
+If I hold the pen near the screen, it disables all touch input. That means I have to put away the pen before I use a touch gesture. I think its apart of its palm rejection, but it makes it harder to draw with both my hands.<br>
+This seems to be at a firmware level aswell, as the Linux driver does not even register I touch the screen at all, meaning I cannot turn it off. <br>
+So no, it won't be replacing my iPad anytime soon. The very iffy touch screen gestures and also the pen just not being that great is just a dealbreaker. Its a pretty basic pen. It has 2 buttons that are flush with the pen, and are hard to press, 2048 pressure levels, and that's really it. No pen tilt or anything.<br>
+It's still pretty alright to draw on though despite that. I might try drawing on it more.<br>
+
+<h4>Performance</h4>
+It's a laptop from 2016, so it's not going to be great, being ofcourse, a dual core ULV CPU, and you shouldn't expect much. But for what I'm asking it to do? It works just fine.<br>
+The thermals are pretty nice on it. It usually stays at ~33 C after my undervolt, going up to only ~65 C under load. The fan is noticable though, far more than my E16 under load<br>
+Speaking of which, compiling anything on it is pretty slow. Which is ofcourse why distcc is here, after a year of refusing to use it for whatever reason.<br>
+I haven't done anything graphically intensive yet, other than watch youtube videos at 1080p on AV1, which the integrated GPU can't even decode.<br>
+I haven't really been gaming much, so graphics isn't too much of an issue to me. I'm not even sure what I'd even want to play on this.<br>
+For a benchmark, I ran Minecraft 26.3 using the Fabulously Optimized 15.0 modpack. Default settings at 1080p and Fancy graphics, I get 40-50 FPS. Pretty nice, I did not expect it to run that well.<br>
+
+<h4>Other</h4>
+The downfiring speakers are terrible. My E16 just so happens to also have downfiring speakers.<br>
+The build quality is really really nice, even for such an old laptop. It feels amazing compared to my E16, which is already quite good<br>
+The keyboard is pretty nice, as with all ThinkPads. The trackpoint is always nice, and this one doesn't drift as much as my E16's trackpoint (which really needs a new cap aswell)<br>
+The middle trackpoint scroll button is a bit loose. If I touch it around the bottom, it makes a loud click which is a bit annoying.<br>
+<hr>
+Overall, I'm pretty happy with it so far. I'm currently looking forward to replacing the battery, but my real test of it will be once the semester starts and I use it in my classes, and you'll see a followup post later on.<br>
+It'll also probably be the last thinkpad I buy for now. I already covered alot of ground with my models.
+        </p>
+    </div>
+    </div>
+  </body>
+</html>
